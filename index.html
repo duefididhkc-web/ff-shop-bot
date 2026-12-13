@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แจกของ Free Fire รวมทั้งหมด • SAKURA ANIME HUB</title>
+<style>
+  :root {
+    --bg: #07060e;
+    --panel: rgba(17, 14, 34, 0.76);
+    --sakura: #ff77c8;
+    --sakura-light: #ffc2e6;
+    --cyan: #38f8ff;
+    --violet: #9b5de5;
+    --text: #faf8ff;
+    --muted: #b5b0cf;
+    --line: rgba(255, 119, 200, 0.28);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    color: var(--text);
+    background:
+      radial-gradient(circle at 15% 12%, rgba(255, 119, 200, 0.2), transparent 42%),
+      radial-gradient(circle at 85% 18%, rgba(56, 248, 255, 0.16), transparent 44%),
+      radial-gradient(circle at 50% 90%, rgba(155, 93, 229, 0.22), transparent 55%),
+      var(--bg);
+    overflow-x: hidden;
+    padding: 18px 14px 44px;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.65), transparent 90%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .aura {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+    animation: auraFloat 7s ease-in-out infinite alternate;
+  }
+  .aura-pink {
+    width: 220px;
+    height: 220px;
+    top: -30px;
+    left: -40px;
+    background: rgba(255, 119, 200, 0.26);
+  }
+  .aura-cyan {
+    width: 240px;
+    height: 240px;
+    bottom: 8%;
+    right: -50px;
+    background: rgba(56, 248, 255, 0.2);
+    animation-delay: 2.5s;
+  }
+
+  @keyframes auraFloat {
+    0% { transform: translate(0, 0) scale(0.95); opacity: 0.75; }
+    100% { transform: translate(12px, -16px) scale(1.08); opacity: 1; }
+  }
+
+  #sakura-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .petal {
+    position: absolute;
+    top: -24px;
+    border-radius: 100% 0 100% 18%;
+    background: linear-gradient(135deg, #ffe3f3 0%, #ff7ec9 65%, #ff47a3 100%);
+    box-shadow: 0 0 8px rgba(255, 126, 201, 0.45);
+    animation: petalFall linear forwards;
+  }
+
+  @keyframes petalFall {
+    0% {
+      transform: translate3d(0, -20px, 0) rotate(0deg);
+      opacity: 0;
+    }
+    12% {
+      opacity: 0.88;
+    }
+    50% {
+      transform: translate3d(var(--sway, 35px), 48vh, 0) rotate(200deg);
+    }
+    88% {
+      opacity: 0.8;
+    }
+    100% {
+      transform: translate3d(calc(var(--sway, 35px) * -0.5), 106vh, 0) rotate(390deg);
+      opacity: 0;
+    }
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  .anime-banner {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 24px rgba(255, 119, 200, 0.16);
+  }
+
+  .anime-banner img {
+    width: 100%;
+    height: 135px;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.72) contrast(1.06);
+  }
+
+  .banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 8, 22, 0.25) 0%, rgba(10, 8, 22, 0.88) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 14px 16px;
+  }
+
+  .mini-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--sakura-light);
+    background: rgba(255, 119, 200, 0.18);
+    border: 1px solid rgba(255, 194, 230, 0.35);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.25;
+    background: linear-gradient(90deg, #ffffff, var(--sakura-light), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .card {
+    background: var(--panel);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 22px rgba(155, 93, 229, 0.12);
+  }
+
+  .desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+
+  .ad-box {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px dashed rgba(255, 194, 230, 0.32);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .action-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn {
+    position: relative;
+    width: 100%;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    overflow: hidden;
+    transition: transform 0.18s ease, box-shadow 0.22s ease, opacity 0.22s ease;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    border: 1px solid rgba(255, 194, 230, 0.45);
+    color: #fff;
+    background: linear-gradient(135deg, rgba(255, 89, 177, 0.92), rgba(138, 79, 255, 0.92));
+    box-shadow: 0 0 16px rgba(255, 119, 200, 0.38);
+    cursor: pointer;
+  }
+
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -110%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: skewX(-20deg);
+    animation: shine 3.8s infinite;
+  }
+
+  @keyframes shine {
+    0% { left: -110%; }
+    45%, 100% { left: 150%; }
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 22px rgba(255, 119, 200, 0.6), 0 0 30px rgba(56, 248, 255, 0.22);
+  }
+
+  .btn-secondary {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.42);
+    cursor: not-allowed;
+  }
+
+  .btn-ready {
+    border: 1px solid rgba(56, 248, 255, 0.55);
+    background: linear-gradient(90deg, rgba(56, 248, 255, 0.92), rgba(145, 255, 205, 0.92));
+    color: #071018;
+    box-shadow: 0 0 18px rgba(56, 248, 255, 0.42);
+    cursor: pointer;
+  }
+
+  .progress-track {
+    margin-top: 12px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--sakura), var(--cyan));
+    box-shadow: 0 0 10px var(--sakura);
+    transition: width 0.3s ease;
+  }
+
+  #hub {
+    display: none;
+    margin-top: 14px;
+  }
+
+  .hub-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .hub-head h2 {
+    font-size: 17px;
+    color: #fff;
+  }
+
+  .pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: var(--cyan);
+    background: rgba(56, 248, 255, 0.12);
+    border: 1px solid rgba(56, 248, 255, 0.32);
+  }
+
+  .item {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 194, 230, 0.2);
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .thumb {
+    position: relative;
+    border-radius: 11px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+
+  .thumb img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .tag {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(9, 7, 20, 0.82);
+    color: var(--sakura-light);
+    border: 1px solid rgba(255, 119, 200, 0.45);
+  }
+
+  .item-name {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .item-info {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    line-height: 1.45;
+  }
+
+  .dl-link {
+    height: 38px;
+    font-size: 13px;
+    border-radius: 10px;
+    color: #fff;
+    background: linear-gradient(90deg, #ff5eb8, #8a4fff);
+    box-shadow: 0 0 12px rgba(255, 94, 184, 0.3);
+  }
+</style>
+</head>
+<body>
+  <div class="aura aura-pink"></div>
+  <div class="aura aura-cyan"></div>
+  <div id="sakura-layer"></div>
+
+  <div class="wrap">
+    <div class="anime-banner">
+      <img src="https://images.unsplash.com/photo-1522383225653-ed111181a951?w=900&q=80" alt="Sakura Anime Banner">
+      <div class="banner-overlay">
+        <span class="mini-tag">SAKURA ANIME • FREE FIRE</span>
+        <h1>แจกของ Free Fire รวมทั้งหมด</h1>
+      </div>
+    </div>
+
+    <div class="card" id="gate">
+      <p class="desc">กดทำภารกิจ 1 ครั้งเพื่อเปิดลิงก์สปอนเซอร์และปลดล็อกเข้าคลังรวมของแจก Free Fire</p>
+
+      <div class="ad-box" id="ad-top">
+        [ พื้นที่วางโค้ดโฆษณา Banner ]
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-primary" id="taskBtn">1. กดทำภารกิจปลดล็อก</button>
+        <button class="btn btn-secondary" id="enterBtn" disabled>2. รอปลดล็อกคลังของแจก</button>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+    </div>
+
+    <div class="card" id="hub">
+      <div class="hub-head">
+        <h2>แจกของ Free Fire รวมทั้งหมด</h2>
+        <span class="pill" id="itemCount">0 รายการ</span>
+      </div>
+      <div id="list"></div>
+    </div>
+  </div>
+
+<script>
+  var SPONSOR_LINK = "https://example.com";
+
+  var ITEMS = [
+    {
+      tag: "FF PACK 01",
+      name: "รวมไฟล์ & ของแจก Free Fire ชุดซากุระ",
+      desc: "อัปเดตไอเทมและไฟล์สำหรับสายแต่งหน้าจอ / สายทำคอนเทนต์ Free Fire",
+      img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800&q=80",
+      url: "https://example.com/ff-pack-1"
+    },
+    {
+      tag: "FF PACK 02",
+      name: "รวมโอเวอร์เลย์ & ปกคลิป Free Fire แนวอนิเมะ",
+      desc: "โทนชมพูซากุระ-นีออน พร้อมใช้งานสำหรับทำคลิปและโปรไฟล์",
+      img: "https://images.unsplash.com/photo-1522383225653-ed111181a951?w=800&q=80",
+      url: "https://example.com/ff-pack-2"
+    }
+  ];
+
+  var sakuraLayer = document.getElementById("sakura-layer");
+  function spawnPetal() {
+    var petal = document.createElement("span");
+    petal.className = "petal";
+    var size = 7 + Math.random() * 8;
+    var left = Math.random() * 100;
+    var duration = 6.5 + Math.random() * 5;
+    var sway = (Math.random() > 0.5 ? 1 : -1) * (22 + Math.random() * 40) + "px";
+
+    petal.style.width = size + "px";
+    petal.style.height = (size * 0.72) + "px";
+    petal.style.left = left + "vw";
+    petal.style.setProperty("--sway", sway);
+    petal.style.animationDuration = duration + "s";
+
+    sakuraLayer.appendChild(petal);
+    setTimeout(function () { petal.remove(); }, duration * 1000 + 200);
+  }
+
+  for (var i = 0; i < 10; i++) {
+    setTimeout(spawnPetal, i * 320);
+  }
+  setInterval(spawnPetal, 520);
+
+  var taskBtn = document.getElementById("taskBtn");
+  var enterBtn = document.getElementById("enterBtn");
+  var progressBar = document.getElementById("progressBar");
+  var gate = document.getElementById("gate");
+  var hub = document.getElementById("hub");
+  var itemCount = document.getElementById("itemCount");
+  var list = document.getElementById("list");
+  var started = false;
+
+  taskBtn.addEventListener("click", function () {
+    window.open(SPONSOR_LINK, "_blank");
+    if (started) return;
+    started = true;
+
+    var sec = 5;
+    taskBtn.textContent = "กำลังนับถอยหลัง... (" + sec + " วิ)";
+    progressBar.style.width = "20%";
+
+    var timer = setInterval(function () {
+      sec--;
+      progressBar.style.width = Math.min(100, ((5 - sec) / 5) * 100) + "%";
+
+      if (sec > 0) {
+        taskBtn.textContent = "กำลังนับถอยหลัง... (" + sec + " วิ)";
+      } else {
+        clearInterval(timer);
+        progressBar.style.width = "100%";
+        taskBtn.textContent = "ภารกิจสำเร็จแล้ว!";
+        enterBtn.disabled = false;
+        enterBtn.className = "btn btn-ready";
+        enterBtn.textContent = "2. กดเข้าสู่คลังของแจก";
+      }
+    }, 1000);
+  });
+
+  enterBtn.addEventListener("click", function () {
+    gate.style.display = "none";
+    hub.style.display = "block";
+    itemCount.textContent = ITEMS.length + " รายการ";
+
+    var html = "";
+    for (var j = 0; j < ITEMS.length; j++) {
+      var item = ITEMS[j];
+      html += '<div class="item">';
+      html += '  <div class="thumb">';
+      html += '    <span class="tag">' + item.tag + '</span>';
+      html += '    <img src="' + item.img + '" alt="">';
+      html += '  </div>';
+      html += '  <div class="item-name">' + item.name + '</div>';
+      html += '  <div class="item-info">' + item.desc + '</div>';
+      html += '  <a class="btn dl-link" href="' + item.url + '" target="_blank">ดาวน์โหลด / รับของแจก</a>';
+      html += '</div>';
+    }
+    list.innerHTML = html;
+  });
+</script>
+</body>
+</html>
