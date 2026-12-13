@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>แจกของ Free Fire รวมทั้งหมด • SAKURA CYBER</title>
+  <title>ศูนย์รวมของแจก Free Fire • NEON SAKURA</title>
   <style>
     :root {
-      --bg: #07060e;
-      --panel: rgba(17, 14, 34, 0.85);
-      --sakura: #ff77c8;
-      --sakura-light: #ffc2e6;
-      --cyan: #38f8ff;
-      --violet: #9b5de5;
-      --text: #faf8ff;
-      --muted: #b5b0cf;
-      --border: rgba(255, 119, 200, 0.28);
+      --bg-dark: #060711;
+      --card-bg: rgba(16, 19, 38, 0.88);
+      --pink-neon: #ff6ec7;
+      --pink-soft: #ffc4e8;
+      --mint-neon: #2ef2c5;
+      --purple-glow: #7b61ff;
+      --ink-main: #f7f8ff;
+      --ink-sub: #a8b0d3;
+      --line-soft: rgba(46, 242, 197, 0.24);
     }
 
     * {
@@ -26,77 +26,77 @@
 
     body {
       min-height: 100vh;
-      color: var(--text);
+      color: var(--ink-main);
       background:
-        radial-gradient(circle at 15% 12%, rgba(255, 119, 200, 0.2), transparent 42%),
-        radial-gradient(circle at 85% 18%, rgba(56, 248, 255, 0.16), transparent 44%),
-        radial-gradient(circle at 50% 90%, rgba(155, 93, 229, 0.22), transparent 55%),
-        var(--bg);
-      overflow-x: hidden;
-      padding: 20px 14px 70px;
+        radial-gradient(circle at 12% 15%, rgba(255, 110, 199, 0.18), transparent 40%),
+        radial-gradient(circle at 88% 14%, rgba(46, 242, 197, 0.16), transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(123, 97, 255, 0.2), transparent 52%),
+        var(--bg-dark);
+      padding: 20px 14px 72px;
       position: relative;
+      overflow-x: hidden;
     }
 
-    body::before {
+    body::after {
       content: "";
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 32px 32px;
+        linear-gradient(rgba(46, 242, 197, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 110, 199, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
       pointer-events: none;
       z-index: 0;
     }
 
-    .container {
+    .wrap {
       max-width: 540px;
       margin: 0 auto;
       position: relative;
       z-index: 1;
     }
 
-    .hero-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
+    .top-box {
+      background: var(--card-bg);
+      border: 1px solid var(--line-soft);
       border-radius: 22px;
       padding: 26px 20px;
       text-align: center;
       backdrop-filter: blur(12px);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), 0 0 25px rgba(255, 119, 200, 0.12);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58), 0 0 24px rgba(46, 242, 197, 0.1);
       margin-bottom: 18px;
     }
 
-    .badge {
+    .tag-pill {
       display: inline-block;
       padding: 5px 14px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.8px;
-      color: var(--cyan);
-      background: rgba(56, 248, 255, 0.12);
-      border: 1px solid rgba(56, 248, 255, 0.35);
+      color: var(--mint-neon);
+      background: rgba(46, 242, 197, 0.12);
+      border: 1px solid rgba(46, 242, 197, 0.35);
       margin-bottom: 12px;
     }
 
     h1 {
       font-size: 24px;
       font-weight: 800;
-      background: linear-gradient(90deg, #ffffff, var(--sakura-light), var(--cyan));
+      background: linear-gradient(90deg, #ffffff, var(--pink-soft), var(--mint-neon));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 10px;
     }
 
-    .subtitle {
+    .desc-text {
       font-size: 13.5px;
-      color: var(--muted);
+      color: var(--ink-sub);
       line-height: 1.55;
       margin-bottom: 20px;
     }
 
-    .btn {
+    .action-btn {
       width: 100%;
       padding: 14px 18px;
       border-radius: 14px;
@@ -104,61 +104,61 @@
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.18s ease, opacity 0.2s ease;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--sakura), #d946ef);
-      color: #fff;
-      box-shadow: 0 6px 20px rgba(255, 119, 200, 0.35);
-    }
-
-    .btn-primary:active {
+    .action-btn:active {
       transform: scale(0.98);
     }
 
-    .btn-unlock {
+    .btn-quest {
+      background: linear-gradient(135deg, var(--pink-neon), var(--purple-glow));
+      color: #fff;
+      box-shadow: 0 6px 22px rgba(255, 110, 199, 0.32);
+    }
+
+    .btn-gate {
       margin-top: 12px;
       background: rgba(255, 255, 255, 0.06);
-      color: var(--muted);
+      color: var(--ink-sub);
       border: 1px solid rgba(255, 255, 255, 0.12);
       cursor: not-allowed;
     }
 
-    .btn-unlock.ready {
-      background: linear-gradient(135deg, #00d2ff, #3a7bd5);
-      color: #fff;
+    .btn-gate.unlocked {
+      background: linear-gradient(135deg, var(--mint-neon), #00b4d8);
+      color: #041014;
       border: none;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(56, 248, 255, 0.35);
+      box-shadow: 0 6px 22px rgba(46, 242, 197, 0.35);
     }
 
-    .vault-section {
+    .drop-area {
       display: none;
-      animation: fadeIn 0.35s ease;
+      animation: showUp 0.35s ease;
     }
 
-    .vault-section.active {
+    .drop-area.visible {
       display: block;
     }
 
-    .section-title {
+    .drop-head {
       font-size: 16px;
       font-weight: 700;
-      color: var(--sakura-light);
+      color: var(--pink-soft);
       margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .item-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
+    .drop-card {
+      background: var(--card-bg);
+      border: 1px solid var(--line-soft);
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 12px;
@@ -168,35 +168,34 @@
       gap: 12px;
     }
 
-    .item-info h3 {
+    .drop-meta h3 {
       font-size: 15px;
       color: #fff;
       margin-bottom: 4px;
     }
 
-    .item-info p {
+    .drop-meta p {
       font-size: 12.5px;
-      color: var(--muted);
+      color: var(--ink-sub);
     }
 
-    .btn-get {
+    .claim-link {
       padding: 9px 14px;
       border-radius: 10px;
-      background: rgba(56, 248, 255, 0.15);
-      color: var(--cyan);
-      border: 1px solid rgba(56, 248, 255, 0.4);
+      background: rgba(46, 242, 197, 0.14);
+      color: var(--mint-neon);
+      border: 1px solid rgba(46, 242, 197, 0.4);
       font-size: 13px;
       font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
     }
 
-    /* ปุ่มแอดมินมุมล่างซ้าย */
-    .admin-trigger {
+    .staff-btn {
       position: fixed;
       bottom: 14px;
       left: 14px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.07);
       color: rgba(255, 255, 255, 0.45);
       border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 7px 13px;
@@ -207,18 +206,17 @@
       backdrop-filter: blur(6px);
     }
 
-    .admin-trigger:hover, .admin-trigger:active {
+    .staff-btn:hover, .staff-btn:active {
       color: #fff;
-      background: rgba(255, 119, 200, 0.25);
-      border-color: var(--sakura);
+      background: rgba(46, 242, 197, 0.22);
+      border-color: var(--mint-neon);
     }
 
-    /* หน้าต่าง Modal แอดมิน */
-    .modal-backdrop {
+    .panel-layer {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(4, 3, 10, 0.85);
+      background: rgba(4, 5, 12, 0.86);
       backdrop-filter: blur(8px);
       z-index: 100;
       align-items: center;
@@ -226,23 +224,23 @@
       padding: 16px;
     }
 
-    .modal-backdrop.open {
+    .panel-layer.active {
       display: flex;
     }
 
-    .modal-box {
+    .panel-card {
       width: 100%;
       max-width: 460px;
       max-height: 88vh;
       overflow-y: auto;
-      background: #120f24;
-      border: 1px solid var(--sakura);
+      background: #0e1226;
+      border: 1px solid var(--mint-neon);
       border-radius: 20px;
       padding: 20px;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.75);
     }
 
-    .modal-header {
+    .panel-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -251,41 +249,41 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .modal-header h2 {
+    .panel-top h2 {
       font-size: 17px;
-      color: var(--sakura-light);
+      color: var(--mint-neon);
     }
 
-    .close-btn {
+    .x-btn {
       background: none;
       border: none;
-      color: var(--muted);
+      color: var(--ink-sub);
       font-size: 22px;
       cursor: pointer;
     }
 
-    .form-group {
+    .field-box {
       margin-bottom: 12px;
     }
 
-    .form-group label {
+    .field-box label {
       display: block;
       font-size: 12px;
-      color: var(--muted);
+      color: var(--ink-sub);
       margin-bottom: 5px;
     }
 
-    .form-input {
+    .input-line {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(0, 0, 0, 0.4);
+      background: rgba(0, 0, 0, 0.42);
       color: #fff;
       font-size: 14px;
     }
 
-    .btn-sm {
+    .mini-btn {
       padding: 9px 14px;
       border-radius: 10px;
       border: none;
@@ -295,25 +293,25 @@
       width: 100%;
     }
 
-    .btn-save {
-      background: var(--cyan);
-      color: #05050a;
+    .btn-cyan {
+      background: var(--mint-neon);
+      color: #051114;
     }
 
-    .btn-add {
-      background: var(--sakura);
+    .btn-rose {
+      background: var(--pink-neon);
       color: #fff;
       margin-top: 6px;
     }
 
-    .btn-export {
-      background: rgba(155, 93, 229, 0.25);
-      color: #e0c3fc;
-      border: 1px solid var(--violet);
+    .btn-dump {
+      background: rgba(123, 97, 255, 0.24);
+      color: #dfd8ff;
+      border: 1px solid var(--purple-glow);
       margin-top: 10px;
     }
 
-    .admin-item-row {
+    .list-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -324,7 +322,7 @@
       font-size: 13px;
     }
 
-    .btn-del {
+    .remove-btn {
       background: rgba(255, 71, 87, 0.2);
       color: #ff6b81;
       border: 1px solid rgba(255, 71, 87, 0.4);
@@ -334,14 +332,14 @@
       cursor: pointer;
     }
 
-    .error-msg {
+    .alert-text {
       color: #ff6b81;
       font-size: 12.5px;
       margin-top: 8px;
       display: none;
     }
 
-    @keyframes fadeIn {
+    @keyframes showUp {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
@@ -349,90 +347,84 @@
 </head>
 <body>
 
-  <div class="container">
-    <div class="hero-card">
-      <span class="badge">SAKURA CYBER • FREE FIRE HUB</span>
+  <div class="wrap">
+    <div class="top-box">
+      <span class="tag-pill">NEON SAKURA • FREE FIRE HUB</span>
       <h1>แจกของ Free Fire รวมทั้งหมด</h1>
-      <p class="subtitle">กดทำภารกิจลิงก์สปอนเซอร์ด้านล่าง รอนับถอยหลังให้ครบเวลา แล้วเข้าสู่คลังของแจกทั้งหมดได้ทันที</p>
+      <p class="desc-text">กดทำภารกิจลิงก์สปอนเซอร์ด้านล่าง รอนับถอยหลังให้ครบเวลา แล้วเข้าสู่คลังของแจกทั้งหมดได้ทันที</p>
 
-      <button id="missionBtn" class="btn btn-primary" onclick="startMission()">
+      <button id="questStartBtn" class="action-btn btn-quest" onclick="beginQuest()">
         🚀 เริ่มภารกิจปลดล็อก
       </button>
 
-      <button id="unlockBtn" class="btn btn-unlock" disabled onclick="openVault()">
+      <button id="gateEnterBtn" class="action-btn btn-gate" disabled onclick="revealDropList()">
         🔒 รอทำภารกิจเพื่อปลดล็อกคลัง
       </button>
     </div>
 
-    <div id="vaultSection" class="vault-section">
-      <div class="section-title">
+    <div id="dropListSection" class="drop-area">
+      <div class="drop-head">
         <span>🎁 รายการของแจกทั้งหมด</span>
-        <span id="itemCount" style="font-size: 12px; color: var(--cyan);"></span>
+        <span id="dropTotalBadge" style="font-size: 12px; color: var(--mint-neon);"></span>
       </div>
-      <div id="itemsList"></div>
+      <div id="publicDropCards"></div>
     </div>
   </div>
 
-  <!-- ปุ่มเปิดเมนูแอดมิน -->
-  <button class="admin-trigger" onclick="openAdminModal()">⚙️ แอดมิน</button>
+  <button class="staff-btn" onclick="openStaffPanel()">⚙️ แอดมิน</button>
 
-  <!-- หน้าต่างจัดการแอดมิน -->
-  <div id="adminModal" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="modal-header">
+  <div id="staffModal" class="panel-layer">
+    <div class="panel-card">
+      <div class="panel-top">
         <h2>⚙️ ระบบจัดการแอดมิน</h2>
-        <button class="close-btn" onclick="closeAdminModal()">×</button>
+        <button class="x-btn" onclick="closeStaffPanel()">×</button>
       </div>
 
-      <!-- หน้าล็อกอิน -->
-      <div id="adminLoginView">
-        <div class="form-group">
+      <div id="staffAuthBox">
+        <div class="field-box">
           <label>กรอกรหัสผ่านแอดมิน</label>
-          <input type="password" id="adminPassInput" class="form-input" placeholder="ใส่รหัสผ่าน...">
+          <input type="password" id="staffPassField" class="input-line" placeholder="ใส่รหัสผ่าน...">
         </div>
-        <button class="btn-sm btn-save" onclick="checkAdminLogin()">เข้าสู่ระบบแอดมิน</button>
-        <p id="loginError" class="error-msg">❌ รหัสผ่านไม่ถูกต้อง ลองใหม่อีกครั้ง</p>
+        <button class="mini-btn btn-cyan" onclick="verifyStaffPass()">เข้าสู่ระบบแอดมิน</button>
+        <p id="staffErrMsg" class="alert-text">❌ รหัสผ่านไม่ถูกต้อง ลองใหม่อีกครั้ง</p>
       </div>
 
-      <!-- หน้าแผงควบคุมหลังล็อกอินสำเร็จ -->
-      <div id="adminDashboardView" style="display: none;">
-        <div class="form-group">
+      <div id="staffMenuBox" style="display: none;">
+        <div class="field-box">
           <label>🔗 ลิงก์ภารกิจปลดล็อก (สปอนเซอร์ / ลิงก์ครอบ)</label>
-          <input type="text" id="sponsorLinkInput" class="form-input" placeholder="https://...">
-          <button class="btn-sm btn-save" style="margin-top: 8px;" onclick="saveSponsorLink()">บันทึกลิงก์ภารกิจ</button>
+          <input type="text" id="questUrlInput" class="input-line" placeholder="https://...">
+          <button class="mini-btn btn-cyan" style="margin-top: 8px;" onclick="updateQuestUrl()">บันทึกลิงก์ภารกิจ</button>
         </div>
 
         <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 16px 0;">
 
-        <div class="form-group">
+        <div class="field-box">
           <label>➕ เพิ่มของแจกใหม่</label>
-          <input type="text" id="newItemTitle" class="form-input" placeholder="ชื่อของแจก เช่น สคริปต์หัวคม / ไฟล์ตั้งค่า" style="margin-bottom: 8px;">
-          <input type="text" id="newItemDesc" class="form-input" placeholder="รายละเอียดสั้นๆ เช่น อัปเดตล่าสุด ไม่แบน" style="margin-bottom: 8px;">
-          <input type="text" id="newItemUrl" class="form-input" placeholder="ลิงก์ดาวน์โหลด (https://...)">
-          <button class="btn-sm btn-add" onclick="addNewItem()">เพิ่มลงคลังของแจก</button>
+          <input type="text" id="dropNameInput" class="input-line" placeholder="ชื่อของแจก เช่น สคริปต์หัวคม / ไฟล์ตั้งค่า" style="margin-bottom: 8px;">
+          <input type="text" id="dropNoteInput" class="input-line" placeholder="รายละเอียดสั้นๆ เช่น อัปเดตล่าสุด ไม่แบน" style="margin-bottom: 8px;">
+          <input type="text" id="dropLinkInput" class="input-line" placeholder="ลิงก์ดาวน์โหลด (https://...)">
+          <button class="mini-btn btn-rose" onclick="appendDropItem()">เพิ่มลงคลังของแจก</button>
         </div>
 
-        <div class="form-group" style="margin-top: 16px;">
+        <div class="field-box" style="margin-top: 16px;">
           <label>📦 รายการที่มีอยู่ในคลังตอนนี้</label>
-          <div id="adminItemsList"></div>
+          <div id="staffDropList"></div>
         </div>
 
-        <button class="btn-sm btn-export" onclick="copyConfigCode()">📋 ก๊อปปี้โค้ดตั้งค่า (เอาไปอัปเดตลง GitHub)</button>
+        <button class="mini-btn btn-dump" onclick="exportHubPreset()">📋 ก๊อปปี้โค้ดตั้งค่า (เอาไปอัปเดตลง GitHub)</button>
       </div>
     </div>
   </div>
 
   <script>
-    // รหัสผ่านแอดมิน (ตัวเล็กทั้งหมด)
-    const ADMIN_PASS = "sakura8899";
+    const STAFF_SECRET = "neon7744";
 
-    // ค่าเริ่มต้นของเว็บ (แก้ไขหรือเอาโค้ดจากปุ่มก๊อปปี้มาวางทับตรงนี้ได้)
-    const DEFAULT_CONFIG = {
-      sponsorUrl: "https://www.youtube.com",
-      items: [
+    const HUB_PRESET = {
+      questUrl: "https://www.youtube.com",
+      rewards: [
         {
-          title: "ไฟล์ตั้งค่าดูดหัว Sakura V1",
-          desc: "รองรับมือถือทุกรุ่น ลื่นไหลไม่หน่วง",
+          title: "ไฟล์ตั้งค่าล็อกเป้า Neon V2",
+          desc: "ลื่นไหลไม่กระตุก รองรับมือถือทั่วไป",
           url: "https://www.youtube.com"
         },
         {
@@ -443,142 +435,143 @@
       ]
     };
 
-    let appConfig = JSON.parse(localStorage.getItem("ff_sakura_config")) || DEFAULT_CONFIG;
-    let countdownTimer = null;
+    const STORAGE_KEY = "ff_neon_hub_state_v1";
+    let hubState = JSON.parse(localStorage.getItem(STORAGE_KEY)) || HUB_PRESET;
+    let timerHandle = null;
 
-    function saveConfig() {
-      localStorage.setItem("ff_sakura_config", JSON.stringify(appConfig));
-      renderItems();
-      renderAdminItems();
+    function syncHubState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(hubState));
+      drawPublicRewards();
+      drawStaffRewards();
     }
 
-    function renderItems() {
-      const list = document.getElementById("itemsList");
-      const count = document.getElementById("itemCount");
-      count.textContent = appConfig.items.length + " รายการ";
-      list.innerHTML = "";
+    function drawPublicRewards() {
+      const wrap = document.getElementById("publicDropCards");
+      const badge = document.getElementById("dropTotalBadge");
+      badge.textContent = hubState.rewards.length + " รายการ";
+      wrap.innerHTML = "";
 
-      appConfig.items.forEach(item => {
+      hubState.rewards.forEach(reward => {
         const card = document.createElement("div");
-        card.className = "item-card";
+        card.className = "drop-card";
         card.innerHTML = `
-          <div class="item-info">
-            <h3>${item.title}</h3>
-            <p>${item.desc}</p>
+          <div class="drop-meta">
+            <h3>${reward.title}</h3>
+            <p>${reward.desc}</p>
           </div>
-          <a href="${item.url}" target="_blank" class="btn-get">รับของ ↗</a>
+          <a href="${reward.url}" target="_blank" class="claim-link">รับของ ↗</a>
         `;
-        list.appendChild(card);
+        wrap.appendChild(card);
       });
     }
 
-    function startMission() {
-      window.open(appConfig.sponsorUrl, "_blank");
-      const unlockBtn = document.getElementById("unlockBtn");
-      let timeLeft = 5;
+    function beginQuest() {
+      window.open(hubState.questUrl, "_blank");
+      const gateBtn = document.getElementById("gateEnterBtn");
+      let secs = 5;
 
-      if (countdownTimer) clearInterval(countdownTimer);
+      if (timerHandle) clearInterval(timerHandle);
 
-      unlockBtn.disabled = true;
-      unlockBtn.classList.remove("ready");
-      unlockBtn.textContent = `⏳ กำลังตรวจสอบภารกิจ (${timeLeft} วินาที)...`;
+      gateBtn.disabled = true;
+      gateBtn.classList.remove("unlocked");
+      gateBtn.textContent = `⏳ กำลังตรวจสอบภารกิจ (${secs} วินาที)...`;
 
-      countdownTimer = setInterval(() => {
-        timeLeft--;
-        if (timeLeft > 0) {
-          unlockBtn.textContent = `⏳ กำลังตรวจสอบภารกิจ (${timeLeft} วินาที)...`;
+      timerHandle = setInterval(() => {
+        secs--;
+        if (secs > 0) {
+          gateBtn.textContent = `⏳ กำลังตรวจสอบภารกิจ (${secs} วินาที)...`;
         } else {
-          clearInterval(countdownTimer);
-          unlockBtn.disabled = false;
-          unlockBtn.classList.add("ready");
-          unlockBtn.textContent = "✅ ปลดล็อกสำเร็จ • กดเข้าคลังของแจก";
+          clearInterval(timerHandle);
+          gateBtn.disabled = false;
+          gateBtn.classList.add("unlocked");
+          gateBtn.textContent = "✅ ปลดล็อกสำเร็จ • กดเข้าคลังของแจก";
         }
       }, 1000);
     }
 
-    function openVault() {
-      const vault = document.getElementById("vaultSection");
-      vault.classList.add("active");
-      vault.scrollIntoView({ behavior: "smooth" });
+    function revealDropList() {
+      const section = document.getElementById("dropListSection");
+      section.classList.add("visible");
+      section.scrollIntoView({ behavior: "smooth" });
     }
 
-    function openAdminModal() {
-      document.getElementById("adminModal").classList.add("open");
-      document.getElementById("loginError").style.display = "none";
-      document.getElementById("adminPassInput").value = "";
+    function openStaffPanel() {
+      document.getElementById("staffModal").classList.add("active");
+      document.getElementById("staffErrMsg").style.display = "none";
+      document.getElementById("staffPassField").value = "";
     }
 
-    function closeAdminModal() {
-      document.getElementById("adminModal").classList.remove("open");
+    function closeStaffPanel() {
+      document.getElementById("staffModal").classList.remove("active");
     }
 
-    function checkAdminLogin() {
-      const input = document.getElementById("adminPassInput").value.trim();
-      if (input === ADMIN_PASS) {
-        document.getElementById("adminLoginView").style.display = "none";
-        document.getElementById("adminDashboardView").style.display = "block";
-        document.getElementById("sponsorLinkInput").value = appConfig.sponsorUrl;
-        renderAdminItems();
+    function verifyStaffPass() {
+      const typed = document.getElementById("staffPassField").value.trim();
+      if (typed === STAFF_SECRET) {
+        document.getElementById("staffAuthBox").style.display = "none";
+        document.getElementById("staffMenuBox").style.display = "block";
+        document.getElementById("questUrlInput").value = hubState.questUrl;
+        drawStaffRewards();
       } else {
-        document.getElementById("loginError").style.display = "block";
+        document.getElementById("staffErrMsg").style.display = "block";
       }
     }
 
-    function saveSponsorLink() {
-      const newUrl = document.getElementById("sponsorLinkInput").value.trim();
-      if (newUrl) {
-        appConfig.sponsorUrl = newUrl;
-        saveConfig();
+    function updateQuestUrl() {
+      const urlVal = document.getElementById("questUrlInput").value.trim();
+      if (urlVal) {
+        hubState.questUrl = urlVal;
+        syncHubState();
         alert("บันทึกลิงก์ภารกิจเรียบร้อยแล้ว!");
       }
     }
 
-    function addNewItem() {
-      const title = document.getElementById("newItemTitle").value.trim();
-      const desc = document.getElementById("newItemDesc").value.trim() || "กดปุ่มด้านขวาเพื่อรับของ";
-      const url = document.getElementById("newItemUrl").value.trim();
+    function appendDropItem() {
+      const title = document.getElementById("dropNameInput").value.trim();
+      const desc = document.getElementById("dropNoteInput").value.trim() || "กดปุ่มด้านขวาเพื่อรับของ";
+      const url = document.getElementById("dropLinkInput").value.trim();
 
       if (!title || !url) {
         alert("กรุณากรอกชื่อของแจกและลิงก์ให้ครบครับ");
         return;
       }
 
-      appConfig.items.push({ title, desc, url });
-      saveConfig();
+      hubState.rewards.push({ title, desc, url });
+      syncHubState();
 
-      document.getElementById("newItemTitle").value = "";
-      document.getElementById("newItemDesc").value = "";
-      document.getElementById("newItemUrl").value = "";
+      document.getElementById("dropNameInput").value = "";
+      document.getElementById("dropNoteInput").value = "";
+      document.getElementById("dropLinkInput").value = "";
       alert("เพิ่มรายการของแจกเรียบร้อย!");
     }
 
-    function deleteItem(index) {
-      appConfig.items.splice(index, 1);
-      saveConfig();
+    function removeDropItem(idx) {
+      hubState.rewards.splice(idx, 1);
+      syncHubState();
     }
 
-    function renderAdminItems() {
-      const container = document.getElementById("adminItemsList");
-      container.innerHTML = "";
-      appConfig.items.forEach((item, index) => {
+    function drawStaffRewards() {
+      const box = document.getElementById("staffDropList");
+      box.innerHTML = "";
+      hubState.rewards.forEach((reward, idx) => {
         const row = document.createElement("div");
-        row.className = "admin-item-row";
+        row.className = "list-row";
         row.innerHTML = `
-          <span>${item.title}</span>
-          <button class="btn-del" onclick="deleteItem(${index})">ลบ</button>
+          <span>${reward.title}</span>
+          <button class="remove-btn" onclick="removeDropItem(${idx})">ลบ</button>
         `;
-        container.appendChild(row);
+        box.appendChild(row);
       });
     }
 
-    function copyConfigCode() {
-      const codeStr = "const DEFAULT_CONFIG = " + JSON.stringify(appConfig, null, 2) + ";";
-      navigator.clipboard.writeText(codeStr).then(() => {
-        alert("ก๊อปปี้โค้ดตั้งค่าแล้ว! นำไปวางทับช่วง const DEFAULT_CONFIG ในไฟล์ index.html บน GitHub ได้เลย");
+    function exportHubPreset() {
+      const snippet = "const HUB_PRESET = " + JSON.stringify(hubState, null, 2) + ";";
+      navigator.clipboard.writeText(snippet).then(() => {
+        alert("ก๊อปปี้โค้ดตั้งค่าแล้ว! นำไปวางทับช่วง const HUB_PRESET ในไฟล์ index.html บน GitHub ได้เลย");
       });
     }
 
-    renderItems();
+    drawPublicRewards();
   </script>
 </body>
 </html>
