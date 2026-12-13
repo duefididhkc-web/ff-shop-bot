@@ -1,540 +1,20 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>แจกของ Free Fire รวมทั้งหมด • SAKURA ANIME HUB</title>
-<style>
-  :root {
-    --bg: #07060e;
-    --panel: rgba(17, 14, 34, 0.76);
-    --sakura: #ff77c8;
-    --sakura-light: #ffc2e6;
-    --cyan: #38f8ff;
-    --violet: #9b5de5;
-    --text: #faf8ff;
-    --muted: #b5b0cf;
-    --line: rgba(255, 119, 200, 0.28);
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  }
-
-  body {
-    min-height: 100vh;
-    color: var(--text);
-    background:
-      radial-gradient(circle at 15% 12%, rgba(255, 119, 200, 0.2), transparent 42%),
-      radial-gradient(circle at 85% 18%, rgba(56, 248, 255, 0.16), transparent 44%),
-      radial-gradient(circle at 50% 90%, rgba(155, 93, 229, 0.22), transparent 55%),
-      var(--bg);
-    overflow-x: hidden;
-    padding: 18px 14px 44px;
-    position: relative;
-  }
-
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-    background-size: 32px 32px;
-    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.65), transparent 90%);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .aura {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(80px);
-    pointer-events: none;
-    z-index: 0;
-    animation: auraFloat 7s ease-in-out infinite alternate;
-  }
-  .aura-pink {
-    width: 220px;
-    height: 220px;
-    top: -30px;
-    left: -40px;
-    background: rgba(255, 119, 200, 0.26);
-  }
-  .aura-cyan {
-    width: 240px;
-    height: 240px;
-    bottom: 8%;
-    right: -50px;
-    background: rgba(56, 248, 255, 0.2);
-    animation-delay: 2.5s;
-  }
-
-  @keyframes auraFloat {
-    0% { transform: translate(0, 0) scale(0.95); opacity: 0.75; }
-    100% { transform: translate(12px, -16px) scale(1.08); opacity: 1; }
-  }
-
-  #sakura-layer {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 1;
-  }
-
-  .petal {
-    position: absolute;
-    top: -24px;
-    border-radius: 100% 0 100% 18%;
-    background: linear-gradient(135deg, #ffe3f3 0%, #ff7ec9 65%, #ff47a3 100%);
-    box-shadow: 0 0 8px rgba(255, 126, 201, 0.45);
-    animation: petalFall linear forwards;
-  }
-
-  @keyframes petalFall {
-    0% {
-      transform: translate3d(0, -20px, 0) rotate(0deg);
-      opacity: 0;
-    }
-    12% {
-      opacity: 0.88;
-    }
-    50% {
-      transform: translate3d(var(--sway, 35px), 48vh, 0) rotate(200deg);
-    }
-    88% {
-      opacity: 0.8;
-    }
-    100% {
-      transform: translate3d(calc(var(--sway, 35px) * -0.5), 106vh, 0) rotate(390deg);
-      opacity: 0;
-    }
-  }
-
-  .wrap {
-    position: relative;
-    z-index: 2;
-    max-width: 540px;
-    margin: 0 auto;
-  }
-
-  .anime-banner {
-    position: relative;
-    border-radius: 20px;
-    overflow: hidden;
-    margin-bottom: 14px;
-    border: 1px solid var(--line);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 24px rgba(255, 119, 200, 0.16);
-  }
-
-  .anime-banner img {
-    width: 100%;
-    height: 135px;
-    object-fit: cover;
-    display: block;
-    filter: brightness(0.72) contrast(1.06);
-  }
-
-  .banner-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(10, 8, 22, 0.25) 0%, rgba(10, 8, 22, 0.88) 100%);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 14px 16px;
-  }
-
-  .mini-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    width: fit-content;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    color: var(--sakura-light);
-    background: rgba(255, 119, 200, 0.18);
-    border: 1px solid rgba(255, 194, 230, 0.35);
-    padding: 3px 10px;
-    border-radius: 999px;
-    margin-bottom: 6px;
-  }
-
-  h1 {
-    font-size: 21px;
-    font-weight: 800;
-    line-height: 1.25;
-    background: linear-gradient(90deg, #ffffff, var(--sakura-light), var(--cyan));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .card {
-    background: var(--panel);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 18px 16px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 22px rgba(155, 93, 229, 0.12);
-  }
-
-  .desc {
-    font-size: 13.5px;
-    color: var(--muted);
-    line-height: 1.55;
-    margin-bottom: 14px;
-  }
-
-  .ad-box {
-    background: rgba(255, 255, 255, 0.035);
-    border: 1px dashed rgba(255, 194, 230, 0.32);
-    border-radius: 12px;
-    padding: 10px;
-    text-align: center;
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 14px;
-  }
-
-  .action-row {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .btn {
-    position: relative;
-    width: 100%;
-    height: 44px;
-    padding: 0 16px;
-    border-radius: 12px;
-    font-size: 13.5px;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    text-decoration: none;
-    overflow: hidden;
-    transition: transform 0.18s ease, box-shadow 0.22s ease, opacity 0.22s ease;
-  }
-
-  .btn:active:not(:disabled) {
-    transform: scale(0.98);
-  }
-
-  .btn-primary {
-    border: 1px solid rgba(255, 194, 230, 0.45);
-    color: #fff;
-    background: linear-gradient(135deg, rgba(255, 89, 177, 0.92), rgba(138, 79, 255, 0.92));
-    box-shadow: 0 0 16px rgba(255, 119, 200, 0.38);
-    cursor: pointer;
-  }
-
-  .btn-primary::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -110%;
-    width: 55%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-    transform: skewX(-20deg);
-    animation: shine 3.8s infinite;
-  }
-
-  @keyframes shine {
-    0% { left: -110%; }
-    45%, 100% { left: 150%; }
-  }
-
-  .btn-primary:hover {
-    box-shadow: 0 0 22px rgba(255, 119, 200, 0.6), 0 0 30px rgba(56, 248, 255, 0.22);
-  }
-
-  .btn-secondary {
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.04);
-    color: rgba(255, 255, 255, 0.42);
-    cursor: not-allowed;
-  }
-
-  .btn-ready {
-    border: 1px solid rgba(56, 248, 255, 0.55);
-    background: linear-gradient(90deg, rgba(56, 248, 255, 0.92), rgba(145, 255, 205, 0.92));
-    color: #071018;
-    box-shadow: 0 0 18px rgba(56, 248, 255, 0.42);
-    cursor: pointer;
-  }
-
-  .progress-track {
-    margin-top: 12px;
-    height: 6px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
-    overflow: hidden;
-  }
-
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--sakura), var(--cyan));
-    box-shadow: 0 0 10px var(--sakura);
-    transition: width 0.3s ease;
-  }
-
-  #hub {
-    display: none;
-    margin-top: 14px;
-  }
-
-  .hub-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-  }
-
-  .hub-head h2 {
-    font-size: 17px;
-    color: #fff;
-  }
-
-  .pill {
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-    color: var(--cyan);
-    background: rgba(56, 248, 255, 0.12);
-    border: 1px solid rgba(56, 248, 255, 0.32);
-  }
-
-  .item {
-    background: rgba(255, 255, 255, 0.035);
-    border: 1px solid rgba(255, 194, 230, 0.2);
-    border-radius: 16px;
-    padding: 12px;
-    margin-bottom: 12px;
-  }
-
-  .thumb {
-    position: relative;
-    border-radius: 11px;
-    overflow: hidden;
-    margin-bottom: 10px;
-  }
-
-  .thumb img {
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
-    display: block;
-  }
-
-  .tag {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    font-size: 10.5px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: rgba(9, 7, 20, 0.82);
-    color: var(--sakura-light);
-    border: 1px solid rgba(255, 119, 200, 0.45);
-  }
-
-  .item-name {
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-
-  .item-info {
-    font-size: 12.5px;
-    color: var(--muted);
-    margin-bottom: 10px;
-    line-height: 1.45;
-  }
-
-  .dl-link {
-    height: 38px;
-    font-size: 13px;
-    border-radius: 10px;
-    color: #fff;
-    background: linear-gradient(90deg, #ff5eb8, #8a4fff);
-    box-shadow: 0 0 12px rgba(255, 94, 184, 0.3);
-  }
-</style>
-</head>
-<body>
-  <div class="aura aura-pink"></div>
-  <div class="aura aura-cyan"></div>
-  <div id="sakura-layer"></div>
-
-  <div class="wrap">
-    <div class="anime-banner">
-      <img src="https://images.unsplash.com/photo-1522383225653-ed111181a951?w=900&q=80" alt="Sakura Anime Banner">
-      <div class="banner-overlay">
-        <span class="mini-tag">SAKURA ANIME • FREE FIRE</span>
-        <h1>แจกของ Free Fire รวมทั้งหมด</h1>
-      </div>
-    </div>
-
-    <div class="card" id="gate">
-      <p class="desc">กดทำภารกิจ 1 ครั้งเพื่อเปิดลิงก์สปอนเซอร์และปลดล็อกเข้าคลังรวมของแจก Free Fire</p>
-
-      <div class="ad-box" id="ad-top">
-        [ พื้นที่วางโค้ดโฆษณา Banner ]
-      </div>
-
-      <div class="action-row">
-        <button class="btn btn-primary" id="taskBtn">1. กดทำภารกิจปลดล็อก</button>
-        <button class="btn btn-secondary" id="enterBtn" disabled>2. รอปลดล็อกคลังของแจก</button>
-      </div>
-
-      <div class="progress-track">
-        <div class="progress-fill" id="progressBar"></div>
-      </div>
-    </div>
-
-    <div class="card" id="hub">
-      <div class="hub-head">
-        <h2>แจกของ Free Fire รวมทั้งหมด</h2>
-        <span class="pill" id="itemCount">0 รายการ</span>
-      </div>
-      <div id="list"></div>
-    </div>
-  </div>
-
-<script>
-  var SPONSOR_LINK = "https://example.com";
-
-  var ITEMS = [
-    {
-      tag: "FF PACK 01",
-      name: "รวมไฟล์ & ของแจก Free Fire ชุดซากุระ",
-      desc: "อัปเดตไอเทมและไฟล์สำหรับสายแต่งหน้าจอ / สายทำคอนเทนต์ Free Fire",
-      img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800&q=80",
-      url: "https://example.com/ff-pack-1"
-    },
-    {
-      tag: "FF PACK 02",
-      name: "รวมโอเวอร์เลย์ & ปกคลิป Free Fire แนวอนิเมะ",
-      desc: "โทนชมพูซากุระ-นีออน พร้อมใช้งานสำหรับทำคลิปและโปรไฟล์",
-      img: "https://images.unsplash.com/photo-1522383225653-ed111181a951?w=800&q=80",
-      url: "https://example.com/ff-pack-2"
-    }
-  ];
-
-  var sakuraLayer = document.getElementById("sakura-layer");
-  function spawnPetal() {
-    var petal = document.createElement("span");
-    petal.className = "petal";
-    var size = 7 + Math.random() * 8;
-    var left = Math.random() * 100;
-    var duration = 6.5 + Math.random() * 5;
-    var sway = (Math.random() > 0.5 ? 1 : -1) * (22 + Math.random() * 40) + "px";
-
-    petal.style.width = size + "px";
-    petal.style.height = (size * 0.72) + "px";
-    petal.style.left = left + "vw";
-    petal.style.setProperty("--sway", sway);
-    petal.style.animationDuration = duration + "s";
-
-    sakuraLayer.appendChild(petal);
-    setTimeout(function () { petal.remove(); }, duration * 1000 + 200);
-  }
-
-  for (var i = 0; i < 10; i++) {
-    setTimeout(spawnPetal, i * 320);
-  }
-  setInterval(spawnPetal, 520);
-
-  var taskBtn = document.getElementById("taskBtn");
-  var enterBtn = document.getElementById("enterBtn");
-  var progressBar = document.getElementById("progressBar");
-  var gate = document.getElementById("gate");
-  var hub = document.getElementById("hub");
-  var itemCount = document.getElementById("itemCount");
-  var list = document.getElementById("list");
-  var started = false;
-
-  taskBtn.addEventListener("click", function () {
-    window.open(SPONSOR_LINK, "_blank");
-    if (started) return;
-    started = true;
-
-    var sec = 5;
-    taskBtn.textContent = "กำลังนับถอยหลัง... (" + sec + " วิ)";
-    progressBar.style.width = "20%";
-
-    var timer = setInterval(function () {
-      sec--;
-      progressBar.style.width = Math.min(100, ((5 - sec) / 5) * 100) + "%";
-
-      if (sec > 0) {
-        taskBtn.textContent = "กำลังนับถอยหลัง... (" + sec + " วิ)";
-      } else {
-        clearInterval(timer);
-        progressBar.style.width = "100%";
-        taskBtn.textContent = "ภารกิจสำเร็จแล้ว!";
-        enterBtn.disabled = false;
-        enterBtn.className = "btn btn-ready";
-        enterBtn.textContent = "2. กดเข้าสู่คลังของแจก";
-      }
-    }, 1000);
-  });
-
-  enterBtn.addEventListener("click", function () {
-    gate.style.display = "none";
-    hub.style.display = "block";
-    itemCount.textContent = ITEMS.length + " รายการ";
-
-    var html = "";
-    for (var j = 0; j < ITEMS.length; j++) {
-      var item = ITEMS[j];
-      html += '<div class="item">';
-      html += '  <div class="thumb">';
-      html += '    <span class="tag">' + item.tag + '</span>';
-      html += '    <img src="' + item.img + '" alt="">';
-      html += '  </div>';
-      html += '  <div class="item-name">' + item.name + '</div>';
-      html += '  <div class="item-info">' + item.desc + '</div>';
-      html += '  <a class="btn dl-link" href="' + item.url + '" target="_blank">ดาวน์โหลด / รับของแจก</a>';
-      html += '</div>';
-    }
-    list.innerHTML = html;
-  });
-</script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="th">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>แจกของ Free Fire รวมทั้งหมด | Sakura Cyber Hub</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แจกของ Free Fire รวมทั้งหมด • SAKURA CYBER</title>
   <style>
     :root {
-      --bg-dark: #0d0814;
-      --bg-card: rgba(24, 15, 36, 0.84);
-      --border-sakura: rgba(255, 138, 193, 0.35);
-      --sakura: #ff7eb6;
-      --sakura-soft: #ffc2dc;
-      --cyber: #5ce1e6;
-      --text-main: #fff5fa;
-      --text-sub: #d7bed0;
-      --danger: #ff5c77;
-      --success: #4ade80;
+      --bg: #07060e;
+      --panel: rgba(17, 14, 34, 0.85);
+      --sakura: #ff77c8;
+      --sakura-light: #ffc2e6;
+      --cyan: #38f8ff;
+      --violet: #9b5de5;
+      --text: #faf8ff;
+      --muted: #b5b0cf;
+      --border: rgba(255, 119, 200, 0.28);
     }
 
     * {
@@ -546,731 +26,557 @@
 
     body {
       min-height: 100vh;
+      color: var(--text);
       background:
-        radial-gradient(circle at 15% 15%, rgba(255, 126, 182, 0.22), transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(92, 225, 230, 0.16), transparent 45%),
-        linear-gradient(160deg, #0b0711 0%, #160d24 55%, #0d0814 100%);
-      color: var(--text-main);
+        radial-gradient(circle at 15% 12%, rgba(255, 119, 200, 0.2), transparent 42%),
+        radial-gradient(circle at 85% 18%, rgba(56, 248, 255, 0.16), transparent 44%),
+        radial-gradient(circle at 50% 90%, rgba(155, 93, 229, 0.22), transparent 55%),
+        var(--bg);
       overflow-x: hidden;
-      padding: 24px 16px 90px;
+      padding: 20px 14px 70px;
+      position: relative;
     }
 
-    .sakura-layer {
+    body::before {
+      content: "";
       position: fixed;
       inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 32px 32px;
       pointer-events: none;
-      overflow: hidden;
       z-index: 0;
     }
 
-    .petal {
-      position: absolute;
-      top: -20px;
-      border-radius: 100% 0 100% 25%;
-      background: linear-gradient(135deg, var(--sakura-soft), var(--sakura));
-      opacity: 0.75;
-      animation: fall linear infinite;
-    }
-
-    @keyframes fall {
-      0% {
-        transform: translate3d(0, -20px, 0) rotate(0deg);
-      }
-      100% {
-        transform: translate3d(-45px, 105vh, 0) rotate(360deg);
-      }
-    }
-
     .container {
+      max-width: 540px;
+      margin: 0 auto;
       position: relative;
       z-index: 1;
-      max-width: 780px;
-      margin: 0 auto;
     }
 
-    .ad-box {
-      background: rgba(20, 13, 30, 0.75);
-      border: 1px dashed rgba(255, 194, 220, 0.35);
-      border-radius: 14px;
-      padding: 12px 16px;
-      text-align: center;
-      color: var(--sakura-soft);
-      font-size: 0.85rem;
-      margin-bottom: 18px;
-      backdrop-filter: blur(8px);
-    }
-
-    .hero {
-      background: var(--bg-card);
-      border: 1px solid var(--border-sakura);
+    .hero-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
       border-radius: 22px;
       padding: 26px 20px;
       text-align: center;
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(255, 126, 182, 0.14);
       backdrop-filter: blur(12px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), 0 0 25px rgba(255, 119, 200, 0.12);
+      margin-bottom: 18px;
     }
 
     .badge {
       display: inline-block;
       padding: 5px 14px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      letter-spacing: 0.5px;
-      color: var(--cyber);
-      background: rgba(92, 225, 230, 0.12);
-      border: 1px solid rgba(92, 225, 230, 0.35);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--cyan);
+      background: rgba(56, 248, 255, 0.12);
+      border: 1px solid rgba(56, 248, 255, 0.35);
       margin-bottom: 12px;
     }
 
     h1 {
-      font-size: clamp(1.55rem, 4.5vw, 2.2rem);
-      line-height: 1.25;
-      margin-bottom: 10px;
-      background: linear-gradient(90deg, #ffffff, var(--sakura-soft), var(--cyber));
+      font-size: 24px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffffff, var(--sakura-light), var(--cyan));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
     }
 
     .subtitle {
-      color: var(--text-sub);
-      font-size: 0.96rem;
-      line-height: 1.6;
-      max-width: 560px;
-      margin: 0 auto 22px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 20px;
     }
 
     .btn {
-      display: inline-flex;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      border: none;
-      border-radius: 14px;
-      padding: 13px 22px;
-      font-size: 0.98rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-      text-decoration: none;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--sakura), #e0569c);
+      background: linear-gradient(135deg, var(--sakura), #d946ef);
       color: #fff;
-      box-shadow: 0 8px 24px rgba(255, 126, 182, 0.35);
+      box-shadow: 0 6px 20px rgba(255, 119, 200, 0.35);
     }
 
-    .btn-cyber {
-      background: linear-gradient(135deg, var(--cyber), #3b82f6);
-      color: #07131f;
-      box-shadow: 0 8px 24px rgba(92, 225, 230, 0.28);
+    .btn-primary:active {
+      transform: scale(0.98);
     }
 
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--text-main);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+    .btn-unlock {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: not-allowed;
     }
 
-    .btn-danger {
-      background: rgba(255, 92, 119, 0.16);
-      color: #ff9eb0;
-      border: 1px solid rgba(255, 92, 119, 0.4);
-      padding: 8px 12px;
-      font-size: 0.85rem;
+    .btn-unlock.ready {
+      background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(56, 248, 255, 0.35);
     }
 
-    .status-note {
-      margin-top: 14px;
-      font-size: 0.9rem;
-      color: var(--sakura-soft);
-      min-height: 22px;
-    }
-
-    .vault {
+    .vault-section {
       display: none;
-      margin-top: 22px;
+      animation: fadeIn 0.35s ease;
     }
 
-    .vault.active {
+    .vault-section.active {
       display: block;
     }
 
-    .vault-header {
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--sakura-light);
+      margin-bottom: 12px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .vault-header h2 {
-      font-size: 1.25rem;
-      color: var(--sakura-soft);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
+      justify-content: space-between;
     }
 
     .item-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-sakura);
-      border-radius: 18px;
-      padding: 18px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
-      backdrop-filter: blur(10px);
     }
 
-    .tag {
-      align-self: flex-start;
-      font-size: 0.74rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 126, 182, 0.16);
-      color: var(--sakura-soft);
-      border: 1px solid rgba(255, 126, 182, 0.3);
-    }
-
-    .item-card h3 {
-      font-size: 1.08rem;
+    .item-info h3 {
+      font-size: 15px;
       color: #fff;
+      margin-bottom: 4px;
     }
 
-    .item-card p {
-      font-size: 0.88rem;
-      color: var(--text-sub);
-      line-height: 1.5;
+    .item-info p {
+      font-size: 12.5px;
+      color: var(--muted);
     }
 
-    .admin-fab {
+    .btn-get {
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: rgba(56, 248, 255, 0.15);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 248, 255, 0.4);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    /* ปุ่มแอดมินมุมล่างซ้าย */
+    .admin-trigger {
       position: fixed;
-      left: 16px;
-      bottom: 16px;
-      z-index: 20;
-      padding: 10px 15px;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 13px;
       border-radius: 999px;
-      border: 1px solid var(--border-sakura);
-      background: rgba(20, 12, 31, 0.9);
-      color: var(--sakura-soft);
-      font-size: 0.85rem;
-      font-weight: 600;
-      opacity: 0.16;
+      font-size: 12px;
       cursor: pointer;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-      transition: opacity 0.2s ease;
+      z-index: 50;
+      backdrop-filter: blur(6px);
     }
 
-    .admin-fab:hover,
-    .admin-fab:focus {
-      opacity: 1;
+    .admin-trigger:hover, .admin-trigger:active {
+      color: #fff;
+      background: rgba(255, 119, 200, 0.25);
+      border-color: var(--sakura);
     }
 
+    /* หน้าต่าง Modal แอดมิน */
     .modal-backdrop {
+      display: none;
       position: fixed;
       inset: 0;
-      background: rgba(5, 3, 10, 0.78);
-      backdrop-filter: blur(6px);
-      display: none;
+      background: rgba(4, 3, 10, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 100;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 50;
     }
 
     .modal-backdrop.open {
       display: flex;
     }
 
-    .modal {
+    .modal-box {
       width: 100%;
-      max-width: 540px;
+      max-width: 460px;
       max-height: 88vh;
       overflow-y: auto;
-      background: #170e26;
-      border: 1px solid var(--border-sakura);
+      background: #120f24;
+      border: 1px solid var(--sakura);
       border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      padding: 20px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
     }
 
-    .modal-top {
+    .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .modal-top h3 {
-      font-size: 1.15rem;
-      color: var(--sakura-soft);
+    .modal-header h2 {
+      font-size: 17px;
+      color: var(--sakura-light);
     }
 
     .close-btn {
-      background: transparent;
+      background: none;
       border: none;
-      color: var(--text-sub);
-      font-size: 1.4rem;
+      color: var(--muted);
+      font-size: 22px;
       cursor: pointer;
     }
 
-    .field {
+    .form-group {
       margin-bottom: 12px;
     }
 
-    .field label {
+    .form-group label {
       display: block;
-      font-size: 0.85rem;
-      color: var(--text-sub);
+      font-size: 12px;
+      color: var(--muted);
       margin-bottom: 5px;
     }
 
-    .field input {
+    .form-input {
       width: 100%;
       padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(10, 6, 17, 0.85);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(0, 0, 0, 0.4);
       color: #fff;
-      font-size: 0.92rem;
+      font-size: 14px;
     }
 
-    .row-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    .btn-sm {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-save {
+      background: var(--cyan);
+      color: #05050a;
+    }
+
+    .btn-add {
+      background: var(--sakura);
+      color: #fff;
+      margin-top: 6px;
+    }
+
+    .btn-export {
+      background: rgba(155, 93, 229, 0.25);
+      color: #e0c3fc;
+      border: 1px solid var(--violet);
       margin-top: 10px;
     }
 
-    .admin-list {
-      margin-top: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .admin-item {
+    .admin-item-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding: 11px 13px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
     }
 
-    .admin-item strong {
-      display: block;
-      font-size: 0.92rem;
+    .btn-del {
+      background: rgba(255, 71, 87, 0.2);
+      color: #ff6b81;
+      border: 1px solid rgba(255, 71, 87, 0.4);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
     }
 
-    .admin-item span {
-      font-size: 0.78rem;
-      color: var(--text-sub);
-      word-break: break-all;
+    .error-msg {
+      color: #ff6b81;
+      font-size: 12.5px;
+      margin-top: 8px;
+      display: none;
     }
 
-    .feedback {
-      margin-top: 10px;
-      font-size: 0.85rem;
-      color: var(--success);
-      min-height: 18px;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
 <body>
-  <div class="sakura-layer" id="sakuraLayer"></div>
 
-  <main class="container">
-    <div class="ad-box" id="ad-top">[ พื้นที่วางโค้ดโฆษณา Banner ]</div>
-
-    <section class="hero">
-      <div class="badge">SAKURA CYBER • FREE FIRE HUB</div>
+  <div class="container">
+    <div class="hero-card">
+      <span class="badge">SAKURA CYBER • FREE FIRE HUB</span>
       <h1>แจกของ Free Fire รวมทั้งหมด</h1>
-      <p class="subtitle">
-        กดทำภารกิจลิงก์สปอนเซอร์ด้านล่าง รอนับถอยหลังให้ครบเวลา แล้วเข้าสู่คลังของแจกทั้งหมดได้ทันที
-      </p>
+      <p class="subtitle">กดทำภารกิจลิงก์สปอนเซอร์ด้านล่าง รอนับถอยหลังให้ครบเวลา แล้วเข้าสู่คลังของแจกทั้งหมดได้ทันที</p>
 
-      <div class="row-actions" style="justify-content: center;">
-        <button class="btn btn-primary" id="sponsorBtn" type="button">
-          เริ่มภารกิจปลดล็อก
-        </button>
-        <button class="btn btn-cyber" id="unlockBtn" type="button" style="display: none;">
-          เข้าสู่คลังของแจก (5)
-        </button>
+      <button id="missionBtn" class="btn btn-primary" onclick="startMission()">
+        🚀 เริ่มภารกิจปลดล็อก
+      </button>
+
+      <button id="unlockBtn" class="btn btn-unlock" disabled onclick="openVault()">
+        🔒 รอทำภารกิจเพื่อปลดล็อกคลัง
+      </button>
+    </div>
+
+    <div id="vaultSection" class="vault-section">
+      <div class="section-title">
+        <span>🎁 รายการของแจกทั้งหมด</span>
+        <span id="itemCount" style="font-size: 12px; color: var(--cyan);"></span>
+      </div>
+      <div id="itemsList"></div>
+    </div>
+  </div>
+
+  <!-- ปุ่มเปิดเมนูแอดมิน -->
+  <button class="admin-trigger" onclick="openAdminModal()">⚙️ แอดมิน</button>
+
+  <!-- หน้าต่างจัดการแอดมิน -->
+  <div id="adminModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>⚙️ ระบบจัดการแอดมิน</h2>
+        <button class="close-btn" onclick="closeAdminModal()">×</button>
       </div>
 
-      <p class="status-note" id="statusText"></p>
-    </section>
-
-    <section class="vault" id="vaultSection">
-      <div class="vault-header">
-        <h2>คลังรายการของแจก</h2>
-        <button class="btn btn-ghost" id="lockAgainBtn" type="button" style="padding: 8px 14px; font-size: 0.85rem;">
-          ล็อกกลับ
-        </button>
-      </div>
-      <div class="grid" id="itemsGrid"></div>
-    </section>
-  </main>
-
-  <button class="admin-fab" id="openAdminBtn" type="button">⚙️ แอดมิน</button>
-
-  <div class="modal-backdrop" id="adminModal">
-    <div class="modal">
-      <div class="modal-top">
-        <h3>ระบบจัดการแอดมิน</h3>
-        <button class="close-btn" id="closeAdminBtn" type="button">&times;</button>
+      <!-- หน้าล็อกอิน -->
+      <div id="adminLoginView">
+        <div class="form-group">
+          <label>กรอกรหัสผ่านแอดมิน</label>
+          <input type="password" id="adminPassInput" class="form-input" placeholder="ใส่รหัสผ่าน...">
+        </div>
+        <button class="btn-sm btn-save" onclick="checkAdminLogin()">เข้าสู่ระบบแอดมิน</button>
+        <p id="loginError" class="error-msg">❌ รหัสผ่านไม่ถูกต้อง ลองใหม่อีกครั้ง</p>
       </div>
 
-      <div id="loginBox">
-        <div class="field">
-          <label for="adminPassInput">รหัสผ่านแอดมิน</label>
-          <input type="password" id="adminPassInput" placeholder="กรอกรหัสผ่านแอดมิน" />
-        </div>
-        <button class="btn btn-primary" id="loginAdminBtn" type="button">เข้าสู่ระบบแอดมิน</button>
-        <p class="feedback" id="loginFeedback" style="color: var(--danger);"></p>
-      </div>
-
-      <div id="panelBox" style="display: none;">
-        <div class="field">
-          <label for="sponsorLinkInput">ลิงก์ภารกิจ / โฆษณา (SPONSOR_LINK)</label>
-          <input type="text" id="sponsorLinkInput" placeholder="https://example.com" />
-        </div>
-        <button class="btn btn-cyber" id="saveSponsorBtn" type="button">บันทึกลิงก์ภารกิจ</button>
-
-        <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.12); margin: 18px 0;" />
-
-        <div class="field">
-          <label for="itemTagInput">ป้ายหมวดหมู่</label>
-          <input type="text" id="itemTagInput" placeholder="เช่น แพ็กพิเศษ, ไฟล์แต่ง, กิจกรรม" />
-        </div>
-        <div class="field">
-          <label for="itemTitleInput">ชื่อรายการของแจก</label>
-          <input type="text" id="itemTitleInput" placeholder="เช่น กล่องสุ่มสกินปืน" />
-        </div>
-        <div class="field">
-          <label for="itemDescInput">คำอธิบายสั้น ๆ</label>
-          <input type="text" id="itemDescInput" placeholder="รายละเอียดของแจกหรือเงื่อนไข" />
-        </div>
-        <div class="field">
-          <label for="itemUrlInput">ลิงก์รับของ / ดาวน์โหลด</label>
-          <input type="text" id="itemUrlInput" placeholder="https://..." />
+      <!-- หน้าแผงควบคุมหลังล็อกอินสำเร็จ -->
+      <div id="adminDashboardView" style="display: none;">
+        <div class="form-group">
+          <label>🔗 ลิงก์ภารกิจปลดล็อก (สปอนเซอร์ / ลิงก์ครอบ)</label>
+          <input type="text" id="sponsorLinkInput" class="form-input" placeholder="https://...">
+          <button class="btn-sm btn-save" style="margin-top: 8px;" onclick="saveSponsorLink()">บันทึกลิงก์ภารกิจ</button>
         </div>
 
-        <div class="row-actions">
-          <button class="btn btn-primary" id="addItemBtn" type="button">+ เพิ่มรายการ</button>
-          <button class="btn btn-ghost" id="copyConfigBtn" type="button">ก๊อปปี้โค้ดตั้งค่า</button>
-          <button class="btn btn-danger" id="resetDefaultBtn" type="button">รีเซ็ตค่าเริ่มต้น</button>
+        <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 16px 0;">
+
+        <div class="form-group">
+          <label>➕ เพิ่มของแจกใหม่</label>
+          <input type="text" id="newItemTitle" class="form-input" placeholder="ชื่อของแจก เช่น สคริปต์หัวคม / ไฟล์ตั้งค่า" style="margin-bottom: 8px;">
+          <input type="text" id="newItemDesc" class="form-input" placeholder="รายละเอียดสั้นๆ เช่น อัปเดตล่าสุด ไม่แบน" style="margin-bottom: 8px;">
+          <input type="text" id="newItemUrl" class="form-input" placeholder="ลิงก์ดาวน์โหลด (https://...)">
+          <button class="btn-sm btn-add" onclick="addNewItem()">เพิ่มลงคลังของแจก</button>
         </div>
 
-        <p class="feedback" id="adminFeedback"></p>
+        <div class="form-group" style="margin-top: 16px;">
+          <label>📦 รายการที่มีอยู่ในคลังตอนนี้</label>
+          <div id="adminItemsList"></div>
+        </div>
 
-        <div class="admin-list" id="adminItemList"></div>
+        <button class="btn-sm btn-export" onclick="copyConfigCode()">📋 ก๊อปปี้โค้ดตั้งค่า (เอาไปอัปเดตลง GitHub)</button>
       </div>
     </div>
   </div>
 
   <script>
-    const ADMIN_PASS = "admin123";
-    const STORAGE_KEY = "ff_sakura_cyber_config_v1";
+    // รหัสผ่านแอดมิน (ตัวเล็กทั้งหมด)
+    const ADMIN_PASS = "sakura8899";
 
+    // ค่าเริ่มต้นของเว็บ (แก้ไขหรือเอาโค้ดจากปุ่มก๊อปปี้มาวางทับตรงนี้ได้)
     const DEFAULT_CONFIG = {
-      sponsorLink: "https://example.com",
+      sponsorUrl: "https://www.youtube.com",
       items: [
         {
-          id: "item-1",
-          tag: "แนะนำ",
-          title: "แพ็กของแจกประจำสัปดาห์ #1",
-          desc: "รายการตัวอย่างสำหรับทดสอบระบบคลังของแจก สามารถแก้ไขหรือลบได้ในโหมดแอดมิน",
-          url: "https://example.com/item-1"
+          title: "ไฟล์ตั้งค่าดูดหัว Sakura V1",
+          desc: "รองรับมือถือทุกรุ่น ลื่นไหลไม่หน่วง",
+          url: "https://www.youtube.com"
         },
         {
-          id: "item-2",
-          tag: "กิจกรรม",
-          title: "กิจกรรมพิเศษสมาชิกใหม่",
-          desc: "อัปเดตชื่อ รายละเอียด และลิงก์ของแจกจริงได้ทันทีจากแผงแอดมิน",
-          url: "https://example.com/item-2"
+          title: "แพ็กเกจไอเทม & โค้ดแจกฟรี",
+          desc: "อัปเดตใหม่ประจำสัปดาห์ กดรับได้เลย",
+          url: "https://www.youtube.com"
         }
       ]
     };
 
-    function loadConfig() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_CONFIG);
-        const parsed = JSON.parse(raw);
-        return {
-          sponsorLink: typeof parsed.sponsorLink === "string" && parsed.sponsorLink.trim()
-            ? parsed.sponsorLink.trim()
-            : DEFAULT_CONFIG.sponsorLink,
-          items: Array.isArray(parsed.items) ? parsed.items : structuredClone(DEFAULT_CONFIG.items)
-        };
-      } catch (e) {
-        return structuredClone(DEFAULT_CONFIG);
-      }
+    let appConfig = JSON.parse(localStorage.getItem("ff_sakura_config")) || DEFAULT_CONFIG;
+    let countdownTimer = null;
+
+    function saveConfig() {
+      localStorage.setItem("ff_sakura_config", JSON.stringify(appConfig));
+      renderItems();
+      renderAdminItems();
     }
-
-    function saveConfig(cfg) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
-    }
-
-    let config = loadConfig();
-    let timerId = null;
-
-    const sponsorBtn = document.getElementById("sponsorBtn");
-    const unlockBtn = document.getElementById("unlockBtn");
-    const statusText = document.getElementById("statusText");
-    const vaultSection = document.getElementById("vaultSection");
-    const itemsGrid = document.getElementById("itemsGrid");
-    const lockAgainBtn = document.getElementById("lockAgainBtn");
 
     function renderItems() {
-      itemsGrid.innerHTML = "";
-      if (!config.items.length) {
-        itemsGrid.innerHTML = `<div class="item-card"><p>ยังไม่มีรายการของแจกในคลัง เพิ่มได้ที่เมนูแอดมินครับ</p></div>`;
-        return;
-      }
+      const list = document.getElementById("itemsList");
+      const count = document.getElementById("itemCount");
+      count.textContent = appConfig.items.length + " รายการ";
+      list.innerHTML = "";
 
-      config.items.forEach((item) => {
-        const card = document.createElement("article");
+      appConfig.items.forEach(item => {
+        const card = document.createElement("div");
         card.className = "item-card";
         card.innerHTML = `
-          <div>
-            <span class="tag">${escapeHtml(item.tag || "ของแจก")}</span>
-            <h3 style="margin-top: 10px;">${escapeHtml(item.title)}</h3>
-            <p style="margin-top: 6px;">${escapeHtml(item.desc)}</p>
+          <div class="item-info">
+            <h3>${item.title}</h3>
+            <p>${item.desc}</p>
           </div>
-          <a class="btn btn-primary" href="${escapeAttr(item.url || "#")}" target="_blank" rel="noopener noreferrer">
-            รับของ / เปิดลิงก์
-          </a>
+          <a href="${item.url}" target="_blank" class="btn-get">รับของ ↗</a>
         `;
-        itemsGrid.appendChild(card);
+        list.appendChild(card);
       });
     }
 
-    function startCountdown(seconds = 5) {
-      clearInterval(timerId);
-      let left = seconds;
-      unlockBtn.style.display = "inline-flex";
-      unlockBtn.disabled = true;
-      unlockBtn.textContent = `เข้าสู่คลังของแจก (${left})`;
-      statusText.textContent = "กำลังนับถอยหลังปลดล็อกคลังของแจก...";
+    function startMission() {
+      window.open(appConfig.sponsorUrl, "_blank");
+      const unlockBtn = document.getElementById("unlockBtn");
+      let timeLeft = 5;
 
-      timerId = setInterval(() => {
-        left -= 1;
-        if (left > 0) {
-          unlockBtn.textContent = `เข้าสู่คลังของแจก (${left})`;
+      if (countdownTimer) clearInterval(countdownTimer);
+
+      unlockBtn.disabled = true;
+      unlockBtn.classList.remove("ready");
+      unlockBtn.textContent = `⏳ กำลังตรวจสอบภารกิจ (${timeLeft} วินาที)...`;
+
+      countdownTimer = setInterval(() => {
+        timeLeft--;
+        if (timeLeft > 0) {
+          unlockBtn.textContent = `⏳ กำลังตรวจสอบภารกิจ (${timeLeft} วินาที)...`;
         } else {
-          clearInterval(timerId);
+          clearInterval(countdownTimer);
           unlockBtn.disabled = false;
-          unlockBtn.textContent = "ปลดล็อกสำเร็จ • กดเข้าคลัง";
-          statusText.textContent = "พร้อมเข้าสู่คลังของแจกแล้ว!";
+          unlockBtn.classList.add("ready");
+          unlockBtn.textContent = "✅ ปลดล็อกสำเร็จ • กดเข้าคลังของแจก";
         }
       }, 1000);
     }
 
-    sponsorBtn.addEventListener("click", () => {
-      window.open(config.sponsorLink, "_blank", "noopener,noreferrer");
-      startCountdown(5);
-    });
-
-    unlockBtn.addEventListener("click", () => {
-      if (unlockBtn.disabled) return;
-      vaultSection.classList.add("active");
-      vaultSection.scrollIntoView({ behavior: "smooth" });
-    });
-
-    lockAgainBtn.addEventListener("click", () => {
-      vaultSection.classList.remove("active");
-      unlockBtn.style.display = "none";
-      statusText.textContent = "";
-    });
-
-    // --- ระบบแอดมิน ---
-    const adminModal = document.getElementById("adminModal");
-    const openAdminBtn = document.getElementById("openAdminBtn");
-    const closeAdminBtn = document.getElementById("closeAdminBtn");
-    const loginBox = document.getElementById("loginBox");
-    const panelBox = document.getElementById("panelBox");
-    const adminPassInput = document.getElementById("adminPassInput");
-    const loginAdminBtn = document.getElementById("loginAdminBtn");
-    const loginFeedback = document.getElementById("loginFeedback");
-    const sponsorLinkInput = document.getElementById("sponsorLinkInput");
-    const saveSponsorBtn = document.getElementById("saveSponsorBtn");
-    const addItemBtn = document.getElementById("addItemBtn");
-    const resetDefaultBtn = document.getElementById("resetDefaultBtn");
-    const copyConfigBtn = document.getElementById("copyConfigBtn");
-    const adminFeedback = document.getElementById("adminFeedback");
-    const adminItemList = document.getElementById("adminItemList");
-
-    let isAuthed = false;
-
-    function setFeedback(msg, isError = false) {
-      adminFeedback.style.color = isError ? "var(--danger)" : "var(--success)";
-      adminFeedback.textContent = msg;
+    function openVault() {
+      const vault = document.getElementById("vaultSection");
+      vault.classList.add("active");
+      vault.scrollIntoView({ behavior: "smooth" });
     }
 
-    function renderAdminList() {
-      sponsorLinkInput.value = config.sponsorLink;
-      adminItemList.innerHTML = "";
+    function openAdminModal() {
+      document.getElementById("adminModal").classList.add("open");
+      document.getElementById("loginError").style.display = "none";
+      document.getElementById("adminPassInput").value = "";
+    }
 
-      config.items.forEach((item, idx) => {
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.remove("open");
+    }
+
+    function checkAdminLogin() {
+      const input = document.getElementById("adminPassInput").value.trim();
+      if (input === ADMIN_PASS) {
+        document.getElementById("adminLoginView").style.display = "none";
+        document.getElementById("adminDashboardView").style.display = "block";
+        document.getElementById("sponsorLinkInput").value = appConfig.sponsorUrl;
+        renderAdminItems();
+      } else {
+        document.getElementById("loginError").style.display = "block";
+      }
+    }
+
+    function saveSponsorLink() {
+      const newUrl = document.getElementById("sponsorLinkInput").value.trim();
+      if (newUrl) {
+        appConfig.sponsorUrl = newUrl;
+        saveConfig();
+        alert("บันทึกลิงก์ภารกิจเรียบร้อยแล้ว!");
+      }
+    }
+
+    function addNewItem() {
+      const title = document.getElementById("newItemTitle").value.trim();
+      const desc = document.getElementById("newItemDesc").value.trim() || "กดปุ่มด้านขวาเพื่อรับของ";
+      const url = document.getElementById("newItemUrl").value.trim();
+
+      if (!title || !url) {
+        alert("กรุณากรอกชื่อของแจกและลิงก์ให้ครบครับ");
+        return;
+      }
+
+      appConfig.items.push({ title, desc, url });
+      saveConfig();
+
+      document.getElementById("newItemTitle").value = "";
+      document.getElementById("newItemDesc").value = "";
+      document.getElementById("newItemUrl").value = "";
+      alert("เพิ่มรายการของแจกเรียบร้อย!");
+    }
+
+    function deleteItem(index) {
+      appConfig.items.splice(index, 1);
+      saveConfig();
+    }
+
+    function renderAdminItems() {
+      const container = document.getElementById("adminItemsList");
+      container.innerHTML = "";
+      appConfig.items.forEach((item, index) => {
         const row = document.createElement("div");
-        row.className = "admin-item";
+        row.className = "admin-item-row";
         row.innerHTML = `
-          <div>
-            <strong>${escapeHtml(item.title)} <span style="color:var(--sakura-soft);">[${escapeHtml(item.tag)}]</span></strong>
-            <span>${escapeHtml(item.url)}</span>
-          </div>
-          <button class="btn btn-danger" type="button" data-del="${idx}">ลบ</button>
+          <span>${item.title}</span>
+          <button class="btn-del" onclick="deleteItem(${index})">ลบ</button>
         `;
-        adminItemList.appendChild(row);
-      });
-
-      adminItemList.querySelectorAll("[data-del]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const index = Number(btn.getAttribute("data-del"));
-          config.items.splice(index, 1);
-          saveConfig(config);
-          renderItems();
-          renderAdminList();
-          setFeedback("ลบรายการเรียบร้อยแล้ว");
-        });
+        container.appendChild(row);
       });
     }
 
-    openAdminBtn.addEventListener("click", () => {
-      adminModal.classList.add("open");
-      loginFeedback.textContent = "";
-      adminFeedback.textContent = "";
-      if (isAuthed) {
-        loginBox.style.display = "none";
-        panelBox.style.display = "block";
-        renderAdminList();
-      } else {
-        loginBox.style.display = "block";
-        panelBox.style.display = "none";
-        adminPassInput.value = "";
-      }
-    });
-
-    closeAdminBtn.addEventListener("click", () => {
-      adminModal.classList.remove("open");
-    });
-
-    loginAdminBtn.addEventListener("click", () => {
-      if (adminPassInput.value === ADMIN_PASS) {
-        isAuthed = true;
-        loginBox.style.display = "none";
-        panelBox.style.display = "block";
-        renderAdminList();
-      } else {
-        loginFeedback.textContent = "รหัสผ่านแอดมินไม่ถูกต้อง";
-      }
-    });
-
-    saveSponsorBtn.addEventListener("click", () => {
-      const val = sponsorLinkInput.value.trim();
-      if (!val) {
-        setFeedback("กรุณากรอกลิงก์ภารกิจก่อนบันทึก", true);
-        return;
-      }
-      config.sponsorLink = val;
-      saveConfig(config);
-      setFeedback("บันทึกลิงก์ภารกิจเรียบร้อยแล้ว");
-    });
-
-    addItemBtn.addEventListener("click", () => {
-      const tag = document.getElementById("itemTagInput").value.trim() || "ของแจก";
-      const title = document.getElementById("itemTitleInput").value.trim();
-      const desc = document.getElementById("itemDescInput").value.trim() || "รายละเอียดของแจก";
-      const url = document.getElementById("itemUrlInput").value.trim() || "#";
-
-      if (!title) {
-        setFeedback("กรุณากรอกชื่อรายการของแจกก่อน", true);
-        return;
-      }
-
-      config.items.push({
-        id: "item-" + Date.now(),
-        tag,
-        title,
-        desc,
-        url
+    function copyConfigCode() {
+      const codeStr = "const DEFAULT_CONFIG = " + JSON.stringify(appConfig, null, 2) + ";";
+      navigator.clipboard.writeText(codeStr).then(() => {
+        alert("ก๊อปปี้โค้ดตั้งค่าแล้ว! นำไปวางทับช่วง const DEFAULT_CONFIG ในไฟล์ index.html บน GitHub ได้เลย");
       });
-
-      saveConfig(config);
-      renderItems();
-      renderAdminList();
-
-      document.getElementById("itemTagInput").value = "";
-      document.getElementById("itemTitleInput").value = "";
-      document.getElementById("itemDescInput").value = "";
-      document.getElementById("itemUrlInput").value = "";
-
-      setFeedback("เพิ่มรายการของแจกใหม่แล้ว");
-    });
-
-    resetDefaultBtn.addEventListener("click", () => {
-      config = structuredClone(DEFAULT_CONFIG);
-      saveConfig(config);
-      renderItems();
-      renderAdminList();
-      setFeedback("รีเซ็ตกลับเป็นค่าเริ่มต้นแล้ว");
-    });
-
-    copyConfigBtn.addEventListener("click", async () => {
-      const snippet = `const DEFAULT_CONFIG = ${JSON.stringify(config, null, 2)};`;
-      try {
-        await navigator.clipboard.writeText(snippet);
-        setFeedback("ก๊อปปี้โค้ดตั้งค่าไปที่คลิปบอร์ดแล้ว");
-      } catch (e) {
-        setFeedback("คัดลอกอัตโนมัติไม่สำเร็จบนเบราว์เซอร์นี้", true);
-      }
-    });
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
     }
-
-    function escapeAttr(str) {
-      const clean = String(str || "").trim();
-      if (/^(https?:\/\/|#)/i.test(clean)) return escapeHtml(clean);
-      return "#";
-    }
-
-    // สร้างกลีบซากุระร่วง
-    (function spawnPetals() {
-      const layer = document.getElementById("sakuraLayer");
-      for (let i = 0; i < 18; i++) {
-        const petal = document.createElement("div");
-        petal.className = "petal";
-        const size = 8 + Math.random() * 9;
-        petal.style.width = `${size}px`;
-        petal.style.height = `${size * 0.75}px`;
-        petal.style.left = `${Math.random() * 100}%`;
-        petal.style.animationDuration = `${7 + Math.random() * 8}s`;
-        petal.style.animationDelay = `${Math.random() * 6}s`;
-        layer.appendChild(petal);
-      }
-    })();
 
     renderItems();
   </script>
